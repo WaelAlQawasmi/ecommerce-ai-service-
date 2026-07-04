@@ -2,6 +2,10 @@
 
 A secure, modular FastAPI service for catalog management with JWT-based authentication and role-based authorization.
 
+This project is part of a larger **microservices-based** e-commerce platform composed of three independently deployable services: an Auth Service (Laravel), a Products Service and AI Service (Node.js/TypeScript), and a Vue 3 frontend. This repository focuses on the AI-enabled catalog service and works as part of the broader ecosystem.
+
+Main project frontend: https://github.com/WaelAlQawasmi/ecommerce-frontend
+
 ## Features
 - Modular structure under app/
 - CRUD for items, categories, and tags
