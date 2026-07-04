@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    container_name: ecommerce-ai-service
+    environment:
+      APP_ENV: dev
+      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/ecommerce
+      AUTH_PUBLIC_KEY: ${AUTH_PUBLIC_KEY:-}
+      AUTH_PRIVATE_KEY: ${AUTH_PRIVATE_KEY:-}
+      AUTH_ISSUER: auth-service
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.4
+    container_name: ecommerce-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ecommerce
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
